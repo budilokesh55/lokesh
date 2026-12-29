@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101d">
+  <title>Player Profile — Kenguva Premier League</title>
+  <style>
+    :root{color-scheme:dark;--lime:#c7f36b;--muted:#aab8ad}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;color:#f4f7f2;background:radial-gradient(ellipse at 50% 110%,#39a76a55,transparent 40%),radial-gradient(ellipse at 4% 3%,#d9efff2b,transparent 20%),radial-gradient(ellipse at 96% 3%,#d9efff2b,transparent 20%),linear-gradient(135deg,#081222,#101a2d 52%,#07101b)}
+    .wrap{width:min(620px,100%);margin:auto;padding:28px 18px 50px}.card{padding:clamp(22px,5vw,38px);border:1px solid #b7d69a42;border-radius:24px;background:linear-gradient(150deg,#1b2c21f2,#101a14f2);box-shadow:0 30px 90px #0007}.back{border:1px solid #ffffff26;border-radius:9px;background:#ffffff0b;color:#edf3ec;padding:11px 15px;font-weight:700;cursor:pointer}.eyebrow{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:25px 0 8px}h1{font-size:clamp(30px,6vw,43px);letter-spacing:-.05em;margin:0 0 20px}.photo{width:112px;height:112px;object-fit:cover;border-radius:18px;border:1px solid #d7f5b144;background:#26372b;margin-bottom:19px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.item{padding:12px;border-radius:10px;background:#ffffff08}.item small{display:block;color:#94a294;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.item strong{font-size:14px;overflow-wrap:anywhere}.empty{color:var(--muted);padding:20px;border:1px dashed #ffffff30;border-radius:12px}@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap"><article class="card"><button class="back" id="back" type="button">← Player directory</button><div id="profile"></div></article></main>
+  <script>
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const normalizeMobile = value => String(value || '').replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+    let session;
+    let players;
+    try { session = JSON.parse(sessionStorage.getItem('kpl-login-session') || 'null'); } catch { session = null; }
+    try { players = JSON.parse(localStorage.getItem('vpl-registrations-v1') || '[]'); } catch { players = []; }
+    const validSession = session && (normalizeMobile(session.mobile) === '8639310549' || players.some(player => normalizeMobile(player.mobile) === normalizeMobile(session.mobile)));
+    if (!validSession) location.replace('index.html');
+    const playerId = new URLSearchParams(location.search).get('id');
+    const player = players.find(item => String(item.id || '') === playerId);
+    const profile = document.querySelector('#profile');
+    if (!player) profile.innerHTML = '<p class="empty">That player profile could not be found.</p>';
+    else profile.innerHTML = `<div class="eyebrow">Kenguva Premier League · Player profile</div><h1>${escapeHtml(player.name)}</h1>${player.photo ? `<img class="photo" src="${escapeHtml(player.photo)}" alt="${escapeHtml(player.name)}">` : ''}<div class="grid">
+      <div class="item"><small>Player ID</small><strong>${escapeHtml(player.id)}</strong></div>
+      <div class="item"><small>Village / team</small><strong>${escapeHtml(player.village)}</strong></div>
+      <div class="item"><small>Age</small><strong>${escapeHtml(player.age)}</strong></div>
+      <div class="item"><small>Playing role</small><strong>${escapeHtml(player.role)}</strong></div>
+      <div class="item"><small>Batting style</small><strong>${escapeHtml(player.battingStyle || '—')}</strong></div>
+      ${player.bowlingType ? `<div class="item"><small>Bowling type</small><strong>${escapeHtml(player.bowlingType)}</strong></div>` : ''}
+      <div class="item"><small>Captain</small><strong>${escapeHtml(player.captain || 'No')}</strong></div>
+    </div>`;
+    document.querySelector('#back').addEventListener('click', () => location.assign('player-directory.html'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b16">
+  <title>Kenguva Premier League - Registration</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101b16; --panel:#17251e; --muted:#aab8ad; --lime:#c7f36b; --line:#34453a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:#f5f7f3; background:radial-gradient(ellipse at 80% 0%,#29422a 0,transparent 34%),var(--bg); min-height:100vh; }
+    header { max-width:1120px; margin:auto; padding:25px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #ffffff18; }
+    .brand { display:flex; gap:12px; align-items:center; font-weight:800; letter-spacing:.04em; }
+    .ball { width:38px;height:38px;border-radius:50%;background:var(--lime);color:#182319;display:grid;place-items:center;font-size:21px; }
+    .season { color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase; }
+    main { max-width:1120px;margin:0 auto;padding:68px 24px 80px; }
+    .hero { max-width:690px;margin-bottom:42px; }
+    .eyebrow { color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase; }
+    h1 { font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:16px 0 18px; }
+    h1 span { color:var(--lime); }
+    .intro { max-width:540px;color:#b7c4ba;font-size:17px;line-height:1.65;margin:0; }
+    .layout { display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:22px;align-items:start; }
+    .card { background:linear-gradient(145deg,#1b2b22,#15221b);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 20px 60px #0002; }
+    .card-head {display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:24px;}
+    h2 {font-size:22px;margin:0 0 7px;letter-spacing:-.03em;}
+    .sub {color:var(--muted);font-size:14px;margin:0;line-height:1.5;}
+    .step {color:var(--lime);font-size:12px;font-weight:700;white-space:nowrap;}
+    form {display:grid;grid-template-columns:1fr 1fr;gap:17px;}
+    label {display:block;font-size:13px;font-weight:650;color:#e2e9e2;margin-bottom:8px;}
+    .field.full {grid-column:1/-1;}
+    input,select {width:100%;height:48px;border:1px solid #3a4d40;background:#101a14;color:#f5f7f3;border-radius:9px;padding:0 13px;font:inherit;outline:none;}
+    input:focus,select:focus {border-color:var(--lime);box-shadow:0 0 0 3px #c7f33620;}
+    input::placeholder {color:#738177;}
+    input[type=file] {height:auto;padding:12px;color:var(--muted);font-size:13px;}
+    .hint {font-size:12px;color:#8d9c90;margin:7px 0 0;}
+    button {grid-column:1/-1;height:52px;border:0;border-radius:9px;background:var(--lime);color:#162117;font:inherit;font-weight:850;cursor:pointer;margin-top:3px;}
+    button:hover {filter:brightness(1.06);transform:translateY(-1px);}
+    .notice {grid-column:1/-1;color:#aebcb0;font-size:12px;line-height:1.5;margin:0;}
+    .empty {border:1px dashed #445649;border-radius:12px;padding:23px 18px;text-align:center;color:#aab8ad;font-size:14px;line-height:1.55;}
+    .empty strong {display:block;color:#e9efe9;font-size:15px;margin-bottom:5px;}
+    .registrations {display:grid;gap:11px;}
+    .player {display:flex;gap:13px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:#101a14;}
+    .avatar {width:48px;height:48px;border-radius:10px;object-fit:cover;background:#293b2e;display:grid;place-items:center;color:var(--lime);font-weight:800;flex:none;}
+    .player strong {display:block;font-size:14px;margin-bottom:3px;}.player small {color:var(--muted);font-size:12px;}
+    .count {border:1px solid #4a604d;border-radius:99px;padding:5px 9px;color:var(--lime);font-size:11px;font-weight:750;}
+    footer {text-align:center;color:#728176;font-size:12px;padding:0 20px 25px;}
+    @media (max-width:760px) { main{padding-top:46px}.layout{grid-template-columns:1fr}.card{padding:22px} }
+    @media (max-width:460px) { header{padding:18px 17px}.season{font-size:10px}main{padding:40px 16px 55px}form{grid-template-columns:1fr}.field.full,.notice,button{grid-column:auto}.card-head{margin-bottom:20px} }
+    body {min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;background-color:#07101d;background-image:radial-gradient(ellipse at 50% 112%,#39a76a60 0,transparent 35%),radial-gradient(ellipse at 50% 115%,transparent 0 31%,#b8f5cd19 31.1% 31.3%,transparent 31.4% 43%,#b8f5cd12 43.1% 43.3%,transparent 43.4%),radial-gradient(ellipse at 3% 7%,#d9efff38 0,transparent 20%),radial-gradient(ellipse at 97% 7%,#d9efff38 0,transparent 20%),radial-gradient(ellipse at 50% 18%,#24446a65 0,transparent 51%),repeating-linear-gradient(112deg,#d8eaff05 0 1px,transparent 1px 96px),linear-gradient(135deg,#081222,#101a2d 52%,#07101b);}
+    main {flex:1;width:100%;display:grid;place-items:center;padding:42px 20px;position:relative;isolation:isolate;}
+    main::before,main::after {content:"";position:absolute;z-index:-1;border:1px solid #c7f36b20;border-radius:50%;width:min(78vw,760px);aspect-ratio:1;box-shadow:0 0 100px #90c94a0a;}
+    main::after {width:min(58vw,560px);border-style:dashed;opacity:.65;}
+    .spark {position:absolute;z-index:-1;color:#c7f36b8c;font-size:18px;animation:float 5s ease-in-out infinite;}
+    .spark.one {top:18%;left:17%;}.spark.two {top:28%;right:18%;animation-delay:1.2s;font-size:12px}.spark.three {bottom:19%;left:24%;animation-delay:2s;font-size:14px}.spark.four {bottom:25%;right:22%;animation-delay:.7s}
+    @keyframes float {0%,100%{transform:translateY(0) rotate(0);opacity:.45}50%{transform:translateY(-12px) rotate(24deg);opacity:1}}
+    .welcome {position:relative;width:min(600px,100%);text-align:center;padding:clamp(34px,7vw,60px) clamp(22px,6vw,54px);border:1px solid #b7d69a42;border-radius:32px;background:linear-gradient(150deg,#1b2c21f5,#111c16f5);box-shadow:0 35px 110px #0008,inset 0 1px #ffffff18,0 0 70px #9ed45e0b;backdrop-filter:blur(16px);overflow:hidden;}
+    .welcome::before {content:"";position:absolute;inset:0 12% auto;height:1px;background:linear-gradient(90deg,transparent,#d9ff9b8c,transparent);}
+    .league-badge {display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #bde47f43;border-radius:999px;background:#c7f36b0d;color:#d9f7af;font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;}
+    .league-badge i {width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);}
+    .welcome-mark {width:86px;height:86px;margin:22px auto 21px;border:1px solid #f0ffd667;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#d9ff91,#9bc83c);color:#172218;font-size:43px;box-shadow:0 12px 36px #c7f36b30,inset 0 2px #ffffffb0;transform:rotate(-5deg);}
+    .welcome-kicker {font-size:10px;font-weight:800;letter-spacing:.25em;color:#c6d7c4;text-transform:uppercase;}
+    .welcome h1 {font-size:clamp(39px,8vw,68px);line-height:.98;letter-spacing:-.065em;margin:16px 0 15px;text-wrap:balance;}
+    .welcome h1 span {display:inline-block;color:var(--lime);text-shadow:0 0 28px #c7f36b24;}
+    .welcome p {max-width:390px;color:#afbeb1;margin:0 auto 29px;font-size:15px;line-height:1.7;}
+    .actions {display:grid;gap:12px;width:min(340px,100%);margin:auto;}
+    .actions button {position:relative;width:100%;height:58px;margin:0;font-size:15px;transition:transform .2s,box-shadow .2s,border-color .2s;}
+    .actions button:hover {transform:translateY(-2px);}
+    .actions .open-registration {background:linear-gradient(110deg,#d7ff87,#b5e756);box-shadow:0 8px 25px #b4e85232;}
+    .actions .login-button {background:#ffffff08;border:1px solid #a4b89c63;color:#f2f6ef;}
+    .actions .login-button:hover {border-color:#c7f36b9c;background:#c7f36b0d;}
+    .welcome-note {display:flex;align-items:center;justify-content:center;gap:10px;margin-top:25px;color:#849386;font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
+    .welcome-note::before,.welcome-note::after {content:"";width:25px;height:1px;background:#70856b66;}
+    .page-content {width:min(760px,100%);display:grid;justify-items:center;}
+    dialog {width:min(680px,calc(100% - 28px));max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--panel);color:#f5f7f3;box-shadow:0 24px 90px #0009;}
+    dialog::backdrop {background:#07100bd9;backdrop-filter:blur(5px);}
+    .modal-card {padding:28px;}
+    .modal-top {display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px;}
+    .close-modal {grid-column:auto;width:40px;height:40px;flex:none;margin:0;padding:0;background:#26372b;color:#eaf0e9;font-size:20px;}
+    .login-help {color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 20px;}
+    .login-form {grid-template-columns:1fr;}
+    .login-result {min-height:22px;margin:0;color:var(--lime);font-size:13px;line-height:1.5;}
+    .login-success {display:grid;gap:12px;margin-top:5px;}
+    .player-id-button {grid-column:auto;width:100%;height:auto;min-height:54px;margin:0;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#c7f36b12;border:1px solid #c7f36b66;color:var(--lime);text-align:left;}
+    .player-id-button span:first-child {font-size:12px;color:#cfdbce;font-weight:600;}
+    .player-id-button strong {font:800 14px ui-monospace,SFMono-Regular,Consolas,monospace;}
+    .profile-details {padding:16px;border:1px solid #ffffff18;border-radius:12px;background:#0e1912;}
+    .profile-details h3 {font-size:16px;margin:0 0 13px;}
+    .profile-grid {display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+    .profile-item {min-width:0;padding:10px;border-radius:8px;background:#ffffff06;}
+    .profile-item small {display:block;color:#94a294;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+    .profile-item strong {font-size:13px;overflow-wrap:anywhere;}
+    .profile-photo {width:76px;height:76px;object-fit:cover;border-radius:12px;margin-bottom:13px;border:1px solid #ffffff2b;}
+    .player-page {min-height:100vh;padding:42px 20px;place-items:center;}
+    .player-page[hidden] {display:none;}
+    .player-dashboard {width:min(620px,100%);padding:clamp(22px,5vw,38px);border:1px solid #b7d69a42;border-radius:26px;background:linear-gradient(150deg,#1b2c21f2,#101a14f2);box-shadow:0 30px 90px #0007;}
+    .dashboard-top {display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px;}
+    .dashboard-top .eyebrow {margin-bottom:7px;}
+    .dashboard-top h2 {font-size:25px;margin:0;}
+    .logout-button {grid-column:auto;width:auto;height:42px;padding:0 15px;margin:0;background:#ffffff0a;border:1px solid #ffffff25;color:#e8eee8;font-size:12px;}
+    .dashboard-player {display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:14px;padding:14px;border:1px solid #c7f36b55;border-radius:16px;background:linear-gradient(120deg,#c7f36b12,#ffffff04);}
+    .all-players {display:grid;gap:12px;}
+    .dashboard-player-main {min-width:0;}
+    .player-id-tap {display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:0;border:0;background:none;color:var(--lime);font:800 14px ui-monospace,SFMono-Regular,Consolas,monospace;cursor:pointer;}
+    .player-id-tap:hover {text-decoration:underline;filter:brightness(1.12);}
+    .dashboard-photo {width:86px;height:86px;border-radius:13px;object-fit:cover;background:#28382b;border:1px solid #e7ffbd55;}
+    .dashboard-name {margin:0 0 5px;font-size:18px;}
+    .dashboard-id {margin:0;color:#aab8ad;font-size:12px;}
+    .dashboard-id strong {display:block;color:var(--lime);font:800 16px ui-monospace,SFMono-Regular,Consolas,monospace;margin-top:5px;}
+    .dashboard-details {margin-top:14px;}
+    #profile-page[hidden],#directory-panel[hidden] {display:none;}
+    .profile-page-top {display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+    .profile-back {grid-column:auto;width:42px;height:42px;flex:none;margin:0;padding:0;background:#ffffff0a;border:1px solid #ffffff25;color:#eef3ed;font-size:20px;}
+    .profile-page-top h2 {font-size:23px;margin:0;}
+    .dashboard-hint {margin:17px 0 0;color:#8fa08f;font-size:12px;line-height:1.55;text-align:center;}
+    @media (max-width:460px) {.profile-grid{grid-template-columns:1fr 1fr}}
+    .conditional-field[hidden] {display:none;}
+    @media (max-width:460px) {.modal-card{padding:21px}.modal-top{margin-bottom:18px}.welcome{border-radius:25px}.spark.one{left:7%}.spark.two{right:8%}.spark.three{left:9%}.spark.four{right:10%}}
+  </style>
+</head>
+<body>
+  <main id="home-page">
+    <div class="page-content">
+    <section class="welcome" aria-label="Kenguva Premier League welcome">
+      <span class="spark one" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✧</span><span class="spark three" aria-hidden="true">✧</span><span class="spark four" aria-hidden="true">✦</span>
+      <div class="league-badge"><i aria-hidden="true"></i> Match season is here</div>
+      <div class="welcome-mark" aria-hidden="true">🏏</div>
+      <div class="welcome-kicker">The village. The pride. The game.</div>
+      <h1>Welcome to<br><span>Kenguva Premier League</span></h1>
+      <p>Bring your passion to the pitch. Register as a player or log in to continue.</p>
+      <div class="actions">
+        <button class="open-registration" id="open-registration" type="button">Register</button>
+        <button class="login-button" id="open-login" type="button">Login with mobile</button>
+      </div>
+      <small class="welcome-note">A new season. A village united.</small>
+    </section>
+    </div>
+  </main>
+  <dialog id="registration-dialog" aria-labelledby="form-title">
+    <section class="modal-card">
+      <div class="modal-top"><div><div class="eyebrow">Kenguva Premier League</div><h2 id="form-title" style="margin-top:9px">Player registration</h2><p class="sub">Fill in your details to join the league.</p></div><button class="close-modal" id="close-registration" type="button" aria-label="Close registration form">×</button></div>
+      <form id="registration-form">
+        <div class="field"><label for="name">Player name *</label><input id="name" name="name" autocomplete="name" placeholder="Your full name" required maxlength="70"></div>
+        <div class="field"><label for="mobile">Mobile number *</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="Enter your mobile number" required maxlength="20"></div>
+        <div class="field"><label for="village">Village / team *</label><input id="village" name="village" placeholder="Your village or team" required maxlength="70"></div>
+        <div class="field"><label for="age">Age *</label><input id="age" name="age" type="number" min="5" max="100" placeholder="Your age" required></div>
+        <div class="field"><label for="role">Playing role *</label><select id="role" name="role" required><option value="" disabled selected>Choose your role</option><option>Batter</option><option>Bowler</option><option>All-rounder</option><option>Wicket-keeper</option></select></div>
+        <div class="field"><label for="batting-style">Batting style *</label><select id="batting-style" name="battingStyle" required><option value="" disabled selected>Select batting hand</option><option>Right-hand batsman</option><option>Left-hand batsman</option></select></div>
+        <div class="field conditional-field" id="bowling-type-field" hidden><label for="bowling-type">Bowling type *</label><select id="bowling-type" name="bowlingType" disabled><option value="" disabled selected>Select bowling type</option><option>Fast</option><option>Spin</option><option>None</option></select></div>
+        <div class="field"><label for="captain">Are you a captain? *</label><select id="captain" name="captain" required><option value="" disabled selected>Choose Yes or No</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+        <div class="field full"><label for="photo">Player photo *</label><input id="photo" name="photo" type="file" accept="image/*" required><p class="hint">Required · Choose a clear photo of yourself, up to 1.2 MB.</p></div>
+        <div class="field full"><label for="payment-proof">Payment proof (PhonePe / UPI)</label><input id="payment-proof" name="paymentProof" type="file" accept="image/*,application/pdf"><p class="hint">Optional · Upload a screenshot or receipt, image or PDF up to 1.2 MB.</p></div>
+        <button type="submit">Submit registration →</button>
+        <p class="notice">Please check your details before submitting.</p>
+      </form>
+    </section>
+  </dialog>
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <section class="modal-card">
+      <div class="modal-top"><div><div class="eyebrow">Kenguva Premier League</div><h2 id="login-title" style="margin-top:9px">Player login</h2></div><button class="close-modal" id="close-login" type="button" aria-label="Close login form">×</button></div>
+      <p class="login-help">Enter the mobile number you used when registering. Only registered numbers can continue.</p>
+      <form class="login-form" id="login-form">
+        <div class="field"><label for="login-mobile">Registered mobile number *</label><input id="login-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="Enter your mobile number" required maxlength="20"></div>
+        <button type="submit">Continue</button>
+        <div class="login-result" id="login-result" aria-live="polite"></div>
+      </form>
+    </section>
+  </dialog>
+  <script>
+    const storageKey = 'vpl-registrations-v1';
+    const form = document.querySelector('#registration-form');
+    const dialog = document.querySelector('#registration-dialog');
+    const loginDialog = document.querySelector('#login-dialog');
+    const roleSelect = document.querySelector('#role');
+    const bowlingField = document.querySelector('#bowling-type-field');
+    const bowlingSelect = document.querySelector('#bowling-type');
+    const mobileInput = document.querySelector('#mobile');
+    document.querySelector('#open-registration').addEventListener('click', () => dialog.showModal());
+    document.querySelector('#close-registration').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    document.querySelector('#open-login').addEventListener('click', () => { document.querySelector('#login-result').replaceChildren(); loginDialog.showModal(); });
+    document.querySelector('#close-login').addEventListener('click', () => loginDialog.close());
+    loginDialog.addEventListener('click', event => { if (event.target === loginDialog) loginDialog.close(); });
+    const normalizeMobile = value => value.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+    const adminMobile = normalizeMobile('8639310549');
+    mobileInput.addEventListener('input', () => mobileInput.setCustomValidity(''));
+    roleSelect.addEventListener('change', () => {
+      const needsBowlingType = ['Bowler', 'All-rounder'].includes(roleSelect.value);
+      bowlingField.hidden = !needsBowlingType;
+      bowlingSelect.disabled = !needsBowlingType;
+      bowlingSelect.required = needsBowlingType;
+      if (!needsBowlingType) bowlingSelect.value = '';
+    });
+    let players = [];
+    try { players = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (!Array.isArray(players)) players = []; } catch { players = []; }
+    players.forEach((player, index) => { if (!player.id) player.id = `KPL-${String(index + 1).padStart(4, '0')}`; });
+    try { localStorage.setItem(storageKey, JSON.stringify(players)); } catch {}
+    const escapeText = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const submittedMobile = normalizeMobile(mobileInput.value);
+      if (players.some(player => normalizeMobile(player.mobile || '') === submittedMobile)) {
+        mobileInput.setCustomValidity('This mobile number is already registered. Use another number or log in.');
+      } else mobileInput.setCustomValidity('');
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const savePlayer = (photo, paymentProof) => {
+        const playerId = `KPL-${String(Date.now()).slice(-8)}`;
+        players.unshift({id:playerId,name:data.get('name').trim(),mobile:normalizeMobile(data.get('mobile')),village:data.get('village').trim(),age:data.get('age'),role:data.get('role'),battingStyle:data.get('battingStyle'),bowlingType:data.get('bowlingType') || '',captain:data.get('captain'),photo,paymentProof});
+        try { localStorage.setItem(storageKey, JSON.stringify(players)); }
+        catch { players.shift(); alert('This browser cannot save the registration. Try a smaller photo or another browser.'); return; }
+        form.reset(); bowlingField.hidden = true; bowlingSelect.disabled = true; bowlingSelect.required = false; dialog.close(); alert('Registration saved. Log in with your registered mobile number to view your player ID.');
+      };
+      const photoFile = data.get('photo');
+      const proofFile = data.get('paymentProof');
+      if (!photoFile || !photoFile.size) { alert('Please upload a player photo.'); return; }
+      if (photoFile.size > 1200000 || (proofFile && proofFile.size > 1200000)) { alert('Each uploaded file must be smaller than 1.2 MB.'); return; }
+      const readFile = file => new Promise((resolve, reject) => {
+        if (!file || !file.size) { resolve(''); return; }
+        const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error('File read failed')); reader.readAsDataURL(file);
+      });
+      Promise.all([readFile(photoFile), readFile(proofFile)]).then(([photo, paymentProof]) => savePlayer(photo, paymentProof)).catch(() => alert('An uploaded file could not be read. Please try again.'));
+    });
+    document.querySelector('#login-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const mobile = normalizeMobile(new FormData(event.currentTarget).get('mobile'));
+      const player = players.find(item => normalizeMobile(item.mobile || '') === mobile);
+      const isAdmin = mobile === adminMobile;
+      const result = document.querySelector('#login-result');
+      result.replaceChildren();
+      if (!player && !isAdmin) {
+        result.textContent = 'This mobile number is not registered yet. Please register first.';
+        return;
+      }
+      event.currentTarget.reset();
+      loginDialog.close();
+      sessionStorage.setItem('kpl-login-session', JSON.stringify({mobile, isAdmin}));
+      window.location.assign('player-directory.html');
+    });
+  </script>
+</body>
+</html>
+
